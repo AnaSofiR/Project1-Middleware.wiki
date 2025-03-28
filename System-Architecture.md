@@ -26,6 +26,8 @@ The system appears to be a **distributed Message-Oriented Middleware (MOM) netwo
 - The **multi-MOM structure** enables **horizontal scalability**.
 - **Redundancy** in the mesh architecture improves **fault tolerance**.
 
+---
+
 ## 2. High-Level Architecture Diagram
 ![Diagrama-Telamatica#2 drawio](https://github.com/user-attachments/assets/29f40df0-7b6a-4986-b24e-f11c98a91718)
 
@@ -38,6 +40,8 @@ The system appears to be a **distributed Message-Oriented Middleware (MOM) netwo
 - Supports:  
   - **Topics** (publish/subscribe model).  
   - **Message Queues** (point-to-point delivery).  
+
+---
 
 ![FullMesh-Diagram#2](https://github.com/user-attachments/assets/bcecc5bb-5bc8-4964-a72a-33563deb469f)
 
@@ -65,6 +69,8 @@ The system appears to be a **distributed Message-Oriented Middleware (MOM) netwo
 - **Role**: Acts as the **entry point** for:  
   - Sending messages to MOM nodes.  
   - Receiving messages from MOM nodes.  
+
+---
 
 ## 3. Message Flow  
 
@@ -137,13 +143,55 @@ The system appears to be a **distributed Message-Oriented Middleware (MOM) netwo
 - **Synchronous Replication**: For critical queues (e.g., "Transactions") to ensure zero data loss.  
 - **Asynchronous Replication**: For high-throughput topics (e.g., "Logs") to prioritize speed over consistency.  
 
-## 7. Security Considerations
-- Authentication and authorization.
-- Data encryption (if applicable).
+---
 
-## 8. Technologies Used
-- MOM framework (e.g., RabbitMQ, Kafka, ActiveMQ, or custom).
-- Programming languages and libraries.
+## 7. Security Considerations  
 
-## 9. Future Improvements
-- Possible optimizations or extensions.
+### Authentication and Authorization:  
+- **Authentication**: Clients authenticate via **REST API** using **JWT tokens** (generated via OAuth2-like flow).  
+  - Custom implementation using C++ libraries like `jwt-cpp` for JWT handling.  
+  - Credentials (username/password) hashed with **SHA-256** and stored in a secure database.  
+- **Authorization**:  
+  - Role-Based Access Control (RBAC): Users can only delete queues/topics they created.  
+  - Permission checks embedded in API endpoints (e.g., `/delete-queue` validates user ownership).  
+
+### Data Encryption:  
+- **Transport Encryption**:  
+  - **TLS/SSL** for REST/gRPC communication (using `OpenSSL` in C++).  
+  - Certificates managed via AWS ACM for deployed instances.  
+- **Message Encryption (Optional)**:  
+  - AES-256 encryption for sensitive message payloads (using `Crypto++` library).  
+  - Encryption keys stored in AWS Secrets Manager.  
+
+---
+
+## 8. Technologies Used  
+
+### Core Technologies:  
+- **Programming Language**: C++17 (ISO/IEC 14882:2017).  
+- **Libraries**:  
+  - **gRPC**: For MOM-MOM cluster communication (using Protocol Buffers for message serialization).  
+  - **Boost.Asio**: Asynchronous I/O operations and network management.  
+  - **SQLite**: Lightweight database for metadata (queue/topic ownership, user credentials).  
+- **Build Tools**:  
+  - **CMake**: Cross-platform build system.  
+  - **Conan**: Dependency management.  
+
+### Infrastructure:  
+- **AWS EC2**: Deployment of MOM cluster nodes and client VMs.  
+- **Git/GitHub**: Version control and collaboration.  
+
+---
+
+## 9. Future Improvements  
+
+### Optimizations:  
+- **Performance**:  
+  - Implement **zero-copy messaging** to reduce memory overhead.  
+  - Add **compression** (e.g., LZ4) for large payloads.  
+- **Scalability**:  
+  - Dynamic partitioning based on load metrics (e.g., split a topic into sub-topics when traffic spikes).  
+
+### Reliability:  
+- **Quorum-Based Replication**: Ensure data consistency across nodes during partitions.  
+
