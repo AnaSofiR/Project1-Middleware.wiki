@@ -42,7 +42,7 @@ The system appears to be a **distributed Message-Oriented Middleware (MOM) netwo
   - **Message Queues** (point-to-point delivery).  
 
 ---
-
+![Diagrama#3 drawio](https://github.com/user-attachments/assets/4e1d56a0-bde0-4747-bfc7-505928dcdd19)
 ![FullMesh-Diagram#2](https://github.com/user-attachments/assets/bcecc5bb-5bc8-4964-a72a-33563deb469f)
 
 ### MOM Nodes (MOM1, MOM2, MOM3, ..., MOM#n)  
