@@ -2,7 +2,7 @@
 
 ## 1. Overview
 ### Architecture Description
-The system appears to be a **distributed Message-Oriented Middleware (MOM) network** that facilitates communication between multiple clients through **topics and message queues**.
+The system is a **distributed Message-Oriented Middleware (MOM) network** that facilitates communication between multiple clients through **topics and message queues**.
 
 #### Clients and MOM Cluster
 - Clients (A, B, C, etc.) communicate with the MOM cluster using a **REST API**.
