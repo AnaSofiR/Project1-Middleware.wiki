@@ -14,11 +14,11 @@ Inspired by systems like Apache Kafka, the MOM supports features such as message
 ---
 
 ## Team Members  
-| **Name**               | **Role**                          | **Contribution**                      |  
-|-------------------------|-----------------------------------|---------------------------------------|  
-| Ana Sofía Rodriguez    | --------------------                | --------------------       |  
-| Paulina Ceron          | --------------------                  | --------------------     |  
-| Juan Diego Lopez       | --------------------         | --------------------          |  
+| **Name**               | **Email**                          | **Contribution**                      |  
+|------------------------|------------------------------------|---------------------------------------|  
+| Ana Sofía Rodriguez    | asrodriguo@eafit.edu.co            | Creation of the project base, crud of topics and queues, implementation of failover     |  
+| Paulina Ceron          | pceronm@eafit.edu.co               | Creation of endpoints for the client, creation of the client and rest and grpc servers    |  
+| Juan Diego Lopez       | jdlopez1@eafit.edu.co              | Implementation of automatic discovery between nodes, creation of registration service and client authentication       |  
 
 ---
 
