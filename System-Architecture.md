@@ -143,6 +143,25 @@ The system is a **distributed Message-Oriented Middleware (MOM) network** that f
 - **Synchronous Replication**: For critical queues (e.g., "Transactions") to ensure zero data loss.  
 - **Asynchronous Replication**: For high-throughput topics (e.g., "Logs") to prioritize speed over consistency.  
 
+### Leader Election Mechanism
+The MOM system implements a distributed leader election mechanism to ensure coordination within the cluster, especially useful for synchronization, replication and centralized decision making.
+
+**Election Criteria**
+
+- **Join timestamp:** each node records the exact time (timestamp) at which it joins the cluster.
+
+- **Leader election:** the node with the oldest timestamp (i.e., the first to join) is elected as the leader.
+
+- This allows a deterministic election, based on the actual order in which nodes join the system.
+
+**Election Process**
+
+- All nodes maintain a joinTimestamps structure, which maps node addresses to their join time.
+
+- Periodically (every 5 seconds), nodes monitor the status of their peers using gRPC (ping simulation).
+
+- If the current node detects that the previous leader has failed (no response after several attempts), the new leader is recalculated based on the timestamps.
+
 ---
 
 ## 7. Security Considerations  
